@@ -1,0 +1,123 @@
+\documentclass{report}%
+\usepackage[T1]{fontenc}%
+\usepackage[utf8]{inputenc}%
+\usepackage{lmodern}%
+\usepackage{textcomp}%
+\usepackage{lastpage}%
+\usepackage{graphicx}%
+\usepackage{pgfplots}%
+\pgfplotsset{compat=1.18}%
+\usepackage{float}%
+\usepackage{setspace}%
+\usepackage{graphicx}%
+%
+\title{Beam Shear Force \& Bending Moment Report}%
+\author{Your Name}%
+\date{\today}%
+%
+\begin{document}%
+\normalsize%
+\onehalfspacing%
+\maketitle%
+\tableofcontents%
+\newpage%
+\section{Introduction}%
+\label{sec:Introduction}%
+This report presents the shear force and bending moment analysis of a simply supported beam.%
+\subsection{Beam Description}%
+\label{subsec:BeamDescription}%
+
+
+\begin{figure}[H]%
+\centering%
+\includegraphics[width=0.6\textwidth]{beam.png}%
+\caption{Simply Supported Beam}%
+\end{figure}
+
+%
+\subsection{Data Source}%
+\label{subsec:DataSource}%
+Data imported from ForceTable.xlsx using pandas.
+
+%
+\section{Input Data Table}%
+\label{sec:InputDataTable}%
+The following table contains input load values.\newline%
+%
+
+
+\begin{figure}[H]%
+\begin{tabular}{|c|c|c|}%
+\hline%
+\textbf{x (m)}&\textbf{Shear Force (kN)}&\textbf{Bending Moment (kN·m)}\\%
+\hline%
+0.0&45&0.0\\%
+\hline%
+1.5&36&60.75\\%
+\hline%
+3.0&27&108.0\\%
+\hline%
+4.5&18&141.75\\%
+\hline%
+6.0&9&162.0\\%
+\hline%
+7.5&0&168.75\\%
+\hline%
+9.0&{-}9&162.0\\%
+\hline%
+10.5&{-}18&141.75\\%
+\hline%
+12.0&27&108.0\\%
+\hline%
+13.5&{-}36&60.75\\%
+\hline%
+15.0&{-}45&0.0\\%
+\hline%
+\end{tabular}%
+\end{figure}
+
+%
+\section{Analysis}%
+\label{sec:Analysis}%
+\subsection{Shear Force Diagram (SFD)}%
+\label{subsec:ShearForceDiagram(SFD)}%
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+xlabel={x (m)},
+ylabel={Shear Force (kN)},
+width=14cm,height=6cm,grid=both]
+\addplot[smooth,thick,blue] coordinates {(0.0,45) (1.5,36) (3.0,27) (4.5,18) (6.0,9) (7.5,0) (9.0,-9) (10.5,-18) (12.0,27) (13.5,-36) (15.0,-45)};
+\end{axis}
+\end{tikzpicture}
+\caption{Shear Force Diagram (SFD)}
+\end{figure}
+        
+
+%
+\subsection{Bending Moment Diagram (BMD)}%
+\label{subsec:BendingMomentDiagram(BMD)}%
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+xlabel={x (m)},
+ylabel={Bending Moment (kN·m)},
+width=14cm,height=6cm,grid=both]
+\addplot[smooth,thick,red] coordinates {(0.0,0.0) (1.5,60.75) (3.0,108.0) (4.5,141.75) (6.0,162.0) (7.5,168.75) (9.0,162.0) (10.5,141.75) (12.0,108.0) (13.5,60.75) (15.0,0.0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Bending Moment Diagram (BMD)}
+\end{figure}
+        
+
+%
+\section{Summary}%
+\label{sec:Summary}%
+The Shear Force Diagram (SFD) and Bending Moment Diagram (BMD) provide insights into structural behavior under applied loads.
+
+%
+\end{document}
