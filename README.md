@@ -14,9 +14,6 @@ This submission is part of the **OSDAG Screening Task**.
 
 ---
 
-
----
-
 ## ⚙️ Requirements
 
 ### Python Libraries
